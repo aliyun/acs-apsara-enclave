@@ -1,0 +1,26 @@
+# Enclave build artifacts
+*.eif
+enclave_server.log
+
+# Certificates (user-provided, never commit)
+examples/enclave-kms/enclave/ca.pem
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Go workspace files (developer-local)
+go.work
+go.work.sum
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
