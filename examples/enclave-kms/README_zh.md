@@ -123,6 +123,7 @@ socat-vsock vsock-listen:8000,fork,reuseaddr tcp-connect:${KMS_ENDPOINT}:443
 ### 步骤 4：构建并运行 Enclave
 
 ```bash
+sudo yum install -y jq golang
 cd enclave
 sh build_enclave_and_run.sh
 ```
@@ -141,7 +142,7 @@ grep PCR enclave_server.log
     "PCR9": "b5753ad8242e1c3b8150caf7098f0aea082f64bcc49f04ae440bef5401e02575"
 ```
 
-**重要**：保存 PCR8、PCR9、PCR11、PCR12（如启用镜像签名）的值，用于配置生产环境的 RAM 策略。
+**重要**：保存 PCR8、PCR9、PCR11 的值，用于配置生产环境的 RAM 策略。
 
 ### 步骤 5：运行父实例客户端
 
@@ -229,8 +230,7 @@ Signature: 0xe19e7c7b0ad7dcad820e2137d95e8eec1ec1d3c87cfe55c1c15ef48acd554c2977b
         "StringEquals": {
           "kms:RecipientAttestation:PCR8": "<your-pcr8>",
           "kms:RecipientAttestation:PCR9": "<your-pcr9>",
-          "kms:RecipientAttestation:PCR11": "<your-pcr11>",
-          "kms:RecipientAttestation:PCR12": "<your-pcr12>"
+          "kms:RecipientAttestation:PCR11": "<your-pcr11>"
         }
       }
     },
@@ -250,7 +250,6 @@ Signature: 0xe19e7c7b0ad7dcad820e2137d95e8eec1ec1d3c87cfe55c1c15ef48acd554c2977b
 - 替换 `<your-pcr8>` 为实际的 PCR8 值
 - 替换 `<your-pcr9>` 为实际的 PCR9 值
 - 替换 `<your-pcr11>` 为实际的 PCR11 值
-- 替换 `<your-pcr12>` 为实际的 PCR12 值（如果启用了镜像签名）
 
 这样配置后，只有运行在 Enclave 中且 PCR 值匹配的代码才能访问 KMS 密钥，提供了基于远程证明的安全保障。当 PCR 不匹配时，预期会看到如下报错：
 

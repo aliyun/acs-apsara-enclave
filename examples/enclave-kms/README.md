@@ -123,6 +123,7 @@ Keep this process running. You can run it in the background or inside screen/tmu
 ### Step 4: Build and Run the Enclave
 
 ```bash
+sudo yum install -y jq golang
 cd enclave
 sh build_enclave_and_run.sh
 ```
@@ -141,7 +142,7 @@ You should see output similar to:
     "PCR9": "b5753ad8242e1c3b8150caf7098f0aea082f64bcc49f04ae440bef5401e02575"
 ```
 
-**Important**: Save PCR8, PCR9, PCR11, and PCR12 if image signing is enabled. These values are used for production RAM policy configuration.
+**Important**: Save PCR8, PCR9, and PCR11 for production RAM policy configuration.
 
 ### Step 5: Run the Parent-Side Client
 
@@ -229,8 +230,7 @@ After retrieving PCR values from `enclave_server.log`, update the RAM policy:
         "StringEquals": {
           "kms:RecipientAttestation:PCR8": "<your-pcr8>",
           "kms:RecipientAttestation:PCR9": "<your-pcr9>",
-          "kms:RecipientAttestation:PCR11": "<your-pcr11>",
-          "kms:RecipientAttestation:PCR12": "<your-pcr12>"
+          "kms:RecipientAttestation:PCR11": "<your-pcr11>"
         }
       }
     },
@@ -250,7 +250,6 @@ Replace the placeholders with actual PCR values:
 - Replace `<your-pcr8>` with the actual PCR8 value.
 - Replace `<your-pcr9>` with the actual PCR9 value.
 - Replace `<your-pcr11>` with the actual PCR11 value.
-- Replace `<your-pcr12>` with the actual PCR12 value if image signing is enabled.
 
 After this policy is configured, only code running in an Enclave whose PCR values match the policy can access the KMS key. If PCR values do not match, you should see an error similar to:
 
